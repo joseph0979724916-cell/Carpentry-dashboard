@@ -430,7 +430,7 @@ def delete_idea(idea_id):
     db.commit()
     return redirect(url_for("dashboard", tab="marketing"))
 
-
+init_db()
 if __name__ == "__main__":
-    init_db()
+    
     app.run(debug=True, host="127.0.0.1", port=5000)
