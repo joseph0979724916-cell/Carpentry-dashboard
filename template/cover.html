@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ company['name'] }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap cover">
+  {% if company['logo'] %}
+    <img class="logo" src="{{ url_for('static', filename='uploads/' + company['logo']) }}" alt="">
+  {% endif %}
+  <h1>🪵 {{ company['name'] }}</h1>
+  <p class="sub">{{ company['tagline'] or '' }}</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+    {% endif %}
+  {% endwith %}
+
+  {% if locked %}
+    <form class="form" style="max-width:280px;margin:0 auto;" method="post" action="{{ url_for('login') }}">
+      <input type="password" name="password" placeholder="Password" required>
+      <button class="btn" type="submit">Unlock</button>
+    </form>
+  {% else %}
+    <a class="btn" style="display:inline-block;max-width:220px;margin:10px auto 0;text-decoration:none;"
+       href="{{ url_for('dashboard') }}">Enter dashboard</a>
+  {% endif %}
+
+  <div style="margin-top:16px;">
+    <a class="link" href="{{ url_for('edit_cover') }}">Edit cover page</a>
+  </div>
+</div>
+</body>
+</html>
