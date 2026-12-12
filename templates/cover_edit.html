@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit cover — {{ company['name'] }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <h1>Edit cover page</h1>
+  <p class="sub"><a class="link" href="{{ url_for('cover') }}">← Back</a></p>
+
+  <div class="card">
+    <form class="form" method="post" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Company name" value="{{ company['name'] }}">
+      <input type="text" name="tagline" placeholder="Tagline" value="{{ company['tagline'] or '' }}">
+      <input type="file" name="logo" accept="image/*">
+      <input type="password" name="password" placeholder="Set a new password (leave blank to keep current)">
+      <label style="font-size:0.85rem;color:var(--text-dim);display:flex;align-items:center;gap:6px;">
+        <input type="checkbox" name="remove_password" value="1" style="width:auto;"> Remove password protection
+      </label>
+      <button class="btn" type="submit">Save cover</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
