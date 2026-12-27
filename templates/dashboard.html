@@ -31,12 +31,7 @@
     <div class="stat"><div class="label">Growth</div><div class="val">{{ '+' if growth_pct >= 0 else '' }}{{ growth_pct }}%</div></div>
   </div>
 
-  <div class="tabs">
-    <a class="tab {{ 'active' if tab == 'jobs' }}" href="{{ url_for('dashboard', tab='jobs') }}">Jobs</a>
-    <a class="tab {{ 'active' if tab == 'payments' }}" href="{{ url_for('dashboard', tab='payments') }}">Payments</a>
-    <a class="tab {{ 'active' if tab == 'growth' }}" href="{{ url_for('dashboard', tab='growth') }}">Growth</a>
-    <a class="tab {{ 'active' if tab == 'marketing' }}" href="{{ url_for('dashboard', tab='marketing') }}">Marketing</a>
-  </div>
+
 
   {% if tab == 'jobs' %}
     {% if not jobs %}<div class="empty">No jobs yet — add one below.</div>{% endif %}
